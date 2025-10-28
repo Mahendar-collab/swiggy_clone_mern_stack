@@ -1,25 +1,25 @@
 const mongoose = require('mongoose');
 
 const vendorSchema = new mongoose.Schema({
-    username:{
+    username: {
         type: String,
-        required:true
+        required: true
     },
-    email:{
+    email: {
         type: String,
         required: true,
         unique: true
     },
-    password:{
-        type:String,
+    password: {
+        type: String,
         required: true
     },
-    firm:[{
-        type: mongoose.Types.ObjectId,
+    firm: [{
+        type: mongoose.Schema.Types.ObjectId,
         ref: 'Firm'
     }]
-})
+});
 
-const Vendor = mongoose.model('vendor', vendorSchema);
+const Vendor = mongoose.model('Vendor', vendorSchema);
 
-module.exports = Vendor
+module.exports = Vendor;
