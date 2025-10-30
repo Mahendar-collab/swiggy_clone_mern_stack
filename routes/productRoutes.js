@@ -1,17 +1,23 @@
 const express = require('express');
-const productContoller = require("../controllers/productController")
+const path = require('path'); // <-- You forgot to import path
+const productController = require('../controllers/productController');
 
 const router = express.Router();
 
-router.post('/add-product/:firmId', productContoller.addProduct);
-router.get('/:firmId/products', productContoller.getProductByFirm)
+// Add a product
+router.post('/add-product/:firmId', productController.addProduct);
 
-router.get('/uploads/:imageName', (req,res) => {
-    const imageName = req.params.imageName;
-    req.headersSend('Content-Type', 'image/jpeg');
-    res.sendFile(Path2D.join(__dirname,'..','uploads',imageName))
-})
+// Get all products by firm
+router.get('/:firmId/products', productController.getProductByFirm);
 
-router.delete('/:productId',productContoller.deleteProductById);
+// Serve uploaded images
+router.get('/uploads/:imageName', (req, res) => {
+  const imageName = req.params.imageName;
+  res.setHeader('Content-Type', 'image/jpeg'); // <-- fixed typo: res.setHeader, not req.headersSend
+  res.sendFile(path.join(__dirname, '..', 'uploads', imageName));
+});
+
+// Delete product by ID
+router.delete('/:productId', productController.deleteProductById);
 
 module.exports = router;
